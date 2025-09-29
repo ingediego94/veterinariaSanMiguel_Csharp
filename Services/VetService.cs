@@ -55,14 +55,14 @@ public class VetService
             Console.WriteLine("Entrada inválida. Usa 'true' o 'false'.");
 
         
-        // Creating a new client with the previous data:
+        // Creating a new vet with the previous data:
         var vet_x = new Vet()
         {
             Name = name,
             Lastname = lastname,
             Email = email,
             Phone = phone, 
-            specialist = specialist
+            Specialist = specialist
         };
 
         _context.vets.Add(vet_x);
@@ -97,7 +97,7 @@ public class VetService
                 veter.Id,
                 veter.Name,
                 veter.Lastname,
-                veter.specialist,
+                veter.Specialist,
                 veter.Phone,
                 veter.Email
             );
@@ -147,7 +147,7 @@ public class VetService
                 vetToDelete.Id,
                 vetToDelete.Name,
                 vetToDelete.Lastname,
-                vetToDelete.specialist
+                vetToDelete.Specialist
             );
 
             // Confirm to delete
@@ -168,6 +168,109 @@ public class VetService
                 Console.WriteLine("Cancelando...");
             }
         }
+    }
+    
+    
+    
+    // EDIT VET:
+    public void EditVet()
+    {
+          List<Vet> vetsList_ = _context.vets.ToList();
+
+        if (vetsList_.Count == 0)
+        {
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("No hay registro de veterinarios que mostrar.");
+            Console.ResetColor();
+        }
+        else
+        {
+            Console.WriteLine("-- Editar Veterinario --");
+            Console.Write("Escribe el ID del veterinario a editar:  ");
+            int inputIdVetEdit = GeneralFunc.TryConvertInputToNumber();
+            Console.WriteLine("Buscando...");
+
+            var vetToEdit = _context.vets.FirstOrDefault(v => v.Id == inputIdVetEdit);
+
+            if (vetToEdit == null)
+            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                Console.WriteLine("\nNo se encontró un veterinario con ese ID.");
+                Console.ResetColor();
+                return; // Exit of this method id the input does not exist.
+            }
+
+            // Show data before to edit.
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine(
+                "{0,-5} {1,-15} {2,-20} {3,-12} {4,-12} {5,-25}",
+                "ID", "NAME", "LASTNAME", "SPECIALIST", "PHONE", "EMAIL"
+            );
+
+            Console.ResetColor();
+            Console.WriteLine(
+                "{0,-5} {1,-15} {2,-20} {3,-12} {4,-12} {5,-25}",
+                vetToEdit.Id,
+                vetToEdit.Name,
+                vetToEdit.Lastname,
+                vetToEdit.Specialist,
+                vetToEdit.Phone,
+                vetToEdit.Email
+            );
+
+            // Confirm to edit
+            Console.WriteLine("\n¿Estás seguro que deseas editar a este veterinario? (si/no)");
+            string confirmEdit = Console.ReadLine().ToLower().Trim();
+
+            if (confirmEdit == "si")
+            {
+                // ------------------------------------------------------
+                // Name:
+                Console.Write("Nombre:  ");
+                vetToEdit.Name = Console.ReadLine().Trim();
+                
+                // Lastname:
+                Console.Write("Apellido:  ");
+                vetToEdit.Lastname = Console.ReadLine().Trim();
+                
+                // Email:
+                Console.Write("Email:  ");
+                vetToEdit.Email = Console.ReadLine().Trim().ToLower();
+                
+                // Phone:
+                Console.Write("Teléfono:  ");
+                string phone = Console.ReadLine().Trim().ToLower();
+
+                if (phone.All(char.IsDigit))
+                    vetToEdit.Phone = phone;
+                else
+                    Console.WriteLine("El teléfono debe contener solo números.");
+                
+                
+                // Specialist:
+                Console.Write("¿Es especialista? (true/false): ");
+                string input = Console.ReadLine().Trim().ToLower();
+
+                if (bool.TryParse(input, out bool specialist))
+                    vetToEdit.Specialist = specialist;
+                else
+                    Console.WriteLine("Entrada inválida. Usa 'true' o 'false'.");
+                
+
+                //_context.vets.Add(vet_x);
+                _context.SaveChanges();
+        
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("\nVeterinario editado correctamente.");
+                Console.ResetColor();
+
+            }
+            else
+            {
+                Console.WriteLine("Cancelando...");
+            }
+        }
+        
     }
 
 

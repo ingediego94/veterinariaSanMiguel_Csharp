@@ -26,7 +26,7 @@ namespace veterinaria2.Services
                 Console.Write("\x1b[0m");
                 Console.ResetColor();
                 Console.WriteLine(
-                    "1) Gestión de clientes.\n2) Gestión de mascotas. \n3) Gestión de veterinarios. \n4) Gestión de atenciones médicas. \n5) Historial médico. \n0) Salir.");
+                    "1) Gestión de clientes.\n2) Gestión de mascotas / animales. \n3) Gestión de veterinarios. \n4) Gestión de atenciones médicas. \n5) Historial médico. \n0) Salir.");
                 Console.Write("\x1b[1m");
                 Console.Write("\nEscribe la opción que deseas realizar:  ");
                 Console.Write("\x1b[0m");
@@ -74,8 +74,8 @@ namespace veterinaria2.Services
                     ClientsManagement(serviceProvider);
                     break;
                 case 2:
-                    Console.WriteLine("* Gestión de Mascotas:");
-                    PetsManagement();
+                    Console.WriteLine("* Gestión de Mascotas / Animales:");
+                    PetsAnimalsManagement();
                     break;
                 case 3:
                     Console.WriteLine("* Gestión de Veterinarios:");
@@ -127,10 +127,10 @@ namespace veterinaria2.Services
                     clientService.ListClients();
                     break;
                 case 3:
-                    //clientService.EditingClient();
+                    clientService.EditClient();
                     break;
                 case 4:
-                    //clientService.DeleteClient();
+                    clientService.DeleteClient();
                     break;
                 default:
                     Console.ForegroundColor = ConsoleColor.DarkRed;
@@ -143,9 +143,9 @@ namespace veterinaria2.Services
         
         
         // 2) Pets Management:
-        public static void PetsManagement()
+        public static void PetsAnimalsManagement()
         {
-            Console.WriteLine("\t1) Registrar mascota. \n\t2) Listar mascotas. \n\t3) Editar mascota. \n\t4) Eliminar mascota.");
+            Console.WriteLine("\t1) Registrar mascota / animales. \n\t2) Listar mascotas / animales. \n\t3) Editar mascota / animal. \n\t4) Eliminar mascota / animal.");
             Console.Write("\x1b[1m");
             Console.Write("\nEscribe la opción que deseas realizar:  ");
             Console.Write("\x1b[0m");
@@ -198,7 +198,7 @@ namespace veterinaria2.Services
                     vetService.ListVets();
                     break;
                 case 3:
-                    //vetService.EditVet();
+                    vetService.EditVet();
                     break;
                 case 4:
                     vetService.DeleteVet();
