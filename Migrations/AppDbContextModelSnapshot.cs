@@ -21,6 +21,55 @@ namespace veterianaria2.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("veterinaria2.Models.Animal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Breed")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int?>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("Diseaced")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("Id_client")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Species")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("WildAnimal")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.ToTable("Animal");
+                });
+
             modelBuilder.Entity("veterinaria2.Models.Client", b =>
                 {
                     b.Property<int>("Id")
@@ -77,12 +126,24 @@ namespace veterianaria2.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<bool>("specialist")
+                    b.Property<bool>("Specialist")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
                     b.ToTable("vets");
+                });
+
+            modelBuilder.Entity("veterinaria2.Models.Animal", b =>
+                {
+                    b.HasOne("veterinaria2.Models.Client", null)
+                        .WithMany("Animals")
+                        .HasForeignKey("ClientId");
+                });
+
+            modelBuilder.Entity("veterinaria2.Models.Client", b =>
+                {
+                    b.Navigation("Animals");
                 });
 #pragma warning restore 612, 618
         }

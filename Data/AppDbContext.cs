@@ -15,8 +15,10 @@ public class AppDbContext : DbContext
     // Revisamos en nugget y deberian aparecer los 3
     // 4) dotnet tool install --global dotnet-ef
     
+    // Creating tables in the BDB',
     public DbSet<Client> clients { get; set; }
     public DbSet<Vet> vets { get; set; }
+    //public DbSet<Animal> animals { get; set; }
     
     
     
@@ -26,7 +28,7 @@ public class AppDbContext : DbContext
         if (!optionsBuilder.IsConfigured)
         {
             optionsBuilder.UseMySql(
-                "server=localhost;database=veterinaria2;user=root;password=Stauffemberg2%",      // MODIFICAR:
+                "server=localhost;database=veterinaria2;user=root;password=Qwe.123*",      // MODIFICAR:
                 new MySqlServerVersion(new Version(8, 0, 36))
             );
         }
