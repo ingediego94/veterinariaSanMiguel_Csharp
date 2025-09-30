@@ -18,7 +18,7 @@ public class AppDbContext : DbContext
     // Creating tables in the BDB',
     public DbSet<Client> clients { get; set; }
     public DbSet<Vet> vets { get; set; }
-    //public DbSet<Animal> animals { get; set; }
+    public DbSet<Animal> animals { get; set; }
     
     
     
@@ -28,7 +28,7 @@ public class AppDbContext : DbContext
         if (!optionsBuilder.IsConfigured)
         {
             optionsBuilder.UseMySql(
-                "server=localhost;database=veterinaria2;user=root;password=Qwe.123*",      // MODIFICAR:
+                "server=localhost;database=veterinaria2;user=root;password=Stauffemberg2%",      // MODIFICAR:
                 new MySqlServerVersion(new Version(8, 0, 36))
             );
         }
@@ -36,10 +36,10 @@ public class AppDbContext : DbContext
     
     // ANTES DE EJECUTAR EL PROGRAMA DEBEMOS CORRER ESTO EN TERMINAL:
     // Para empezar la migración:
-    //dotnet ef migrations add InitialCreate
+    //      dotnet ef migrations add InitialCreate
         
     // Refrescar la bd:
-    // dotnet ef database update
+    //      dotnet ef database update
         
     // Ahora si ya ejecutamos el programa.
     
@@ -47,4 +47,16 @@ public class AppDbContext : DbContext
     // que eliminar la carpeta: "Migrations" y volver a ejecutar:
     //      'dotnet ef migrations add InitialCreate'
     //      'dotnet ef database update'
+    
+    
+    
+    //POSIBLE PARA BORRAR
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Client>()
+            .HasMany(c => c.Animals) 
+            .WithOne(a => a.Client)
+            .HasForeignKey(a => a.Id_client) // FK en Animal
+            .IsRequired();
+    }
 }

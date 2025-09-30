@@ -9,8 +9,11 @@ public class Animal
     public double Weight { get; set; }
     public int Age { get; set; }
     public bool WildAnimal { get; set; }
+    
+    // FK
     public int Id_client { get; set; }
     public Client Client;               // Stablish relationship between Animal - Client 
+    
     public bool Diseaced { get; set; }
     public string Description { get; set; }
     

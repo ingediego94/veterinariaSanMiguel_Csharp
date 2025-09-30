@@ -66,7 +66,8 @@ public class AnimalService
             Console.WriteLine("Entrada inválida. Usa 'true' o 'false'.");
 
         // Description:
-        //TODO:
+        Console.Write("Descripcion del estado general o condiciones del paciente:  ");
+        string description = Console.ReadLine().Trim();
 
         // Creating a new Animal with the previous data:
         var animal_x = new Animal
@@ -79,13 +80,52 @@ public class AnimalService
             WildAnimal = wildAnimal,
             Id_client = inputIdClient,
             Diseaced = diseased,
-            Description = desc
-            //TODO:
-            
+            Description = description
         };
+
+        _context.animals.Add(animal_x);
+        _context.SaveChanges();
+        
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("\nAnimal creado correctamente.");
+        Console.ResetColor();
 
     }
     
+    
+    
+    // LIST ANIMALS:
+    public void ListAnimals()
+    {
+        List<Animal> animalsList_ = _context.animals.ToList();
+        
+        Console.WriteLine("Listado de animales registrados: ");
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine(
+            "{0,-5} {1,-15} {2,-15} {3,-15} {4,-10} {5,-8} {6,-12} {7,-12} {8,-12}",
+            "ID", "NAME", "SPECIES", "BREED", "WEIGHT", "AGE", "WILD ANIMAL", "ID_CLIENT", "DISEASED"
+        );
+        
+        Console.ResetColor();
+
+        foreach (var anim in animalsList_)
+        {
+            Console.WriteLine(
+                "{0,-5} {1,-15} {2,-15} {3,-15} {4,-10} {5,-8} {6,-12} {7,-12} {8,-12}",
+                anim.Id,
+                anim.Name,
+                anim.Species,
+                anim.Breed,
+                anim.Weight,
+                anim.Age,
+                anim.WildAnimal,
+                anim.Id_client,
+                anim.Diseaced
+                );
+
+        }
+    }
     
     
 }

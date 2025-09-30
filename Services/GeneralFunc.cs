@@ -75,7 +75,7 @@ namespace veterinaria2.Services
                     break;
                 case 2:
                     Console.WriteLine("* Gestión de Mascotas / Animales:");
-                    PetsAnimalsManagement();
+                    PetsAnimalsManagement(serviceProvider);
                     break;
                 case 3:
                     Console.WriteLine("* Gestión de Veterinarios:");
@@ -142,8 +142,8 @@ namespace veterinaria2.Services
         
         
         
-        // 2) Pets Management:
-        public static void PetsAnimalsManagement()
+        // 2) Pets Animal Management:
+        public static void PetsAnimalsManagement(IServiceProvider serviceProvider)
         {
             Console.WriteLine("\t1) Registrar mascota / animales. \n\t2) Listar mascotas / animales. \n\t3) Editar mascota / animal. \n\t4) Eliminar mascota / animal.");
             Console.Write("\x1b[1m");
@@ -151,13 +151,16 @@ namespace veterinaria2.Services
             Console.Write("\x1b[0m");
             int opSpecMenu = TryConvertInputToNumber();
             
+            // Get the service from provider.
+            var animalService = serviceProvider.GetRequiredService<AnimalService>();        // Don't forget
+            
             switch (opSpecMenu)
             {
                 case 1:
-                    //ConcertsCrud.RegisteringConcert();
+                    animalService.InsertAnimal();
                     break;
                 case 2:
-                    //ConcertsCrud.ListingConcerts();
+                    animalService.ListAnimals();
                     break;
                 case 3:
                     //ConcertsCrud.EditingConcert();

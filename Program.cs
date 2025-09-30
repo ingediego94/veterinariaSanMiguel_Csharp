@@ -19,6 +19,7 @@ public class Program
         services.AddScoped<AppDbContext>();
         services.AddScoped<ClientService>();
         services.AddScoped<VetService>();
+        services.AddScoped<AnimalService>();
 
         // 3. Construir el ServiceProvider
         var serviceProvider = services.BuildServiceProvider();
